@@ -86,10 +86,10 @@ https://raw.githubusercontent.com/HolyArrs/HolyArrs-Templates/main/templates/hol
 | Web port | `6262` | `6262` | The web interface |
 | Config | `/config` | `/mnt/cache/appdata/holyarrs` | Database, keys and settings. Keep it on a pool path, see below |
 | Data | `/data` | `/mnt/user/data` | One shared folder with downloads and media inside, so imports hardlink or move instantly |
-| Movies | `/movies` | | Optional, under Show more settings. A separate movie library; a separate mount means imports copy |
-| Shows | `/tv` | | Optional, under Show more settings. A separate shows library; a separate mount means imports copy |
-| Music | `/music` | | Optional, under Show more settings. A separate music library; a separate mount means imports copy |
-| Downloads | `/downloads` | | Optional, under Show more settings. A separate download folder; a separate mount means imports copy |
+| Movies | `/movies` | | Optional. Your movie library |
+| Shows | `/tv` | | Optional. Your shows library |
+| Music | `/music` | | Optional. Your music library |
+| Downloads | `/downloads` | | Optional. Your downloader's download folder |
 | Allowed host names | `HOLYARRS_ALLOWED_HOSTS` | | Optional. Names you open HolyArrs by besides its IP, for example `tower.local` |
 | PUID / PGID | | `99` / `100` | The user and group HolyArrs runs as (advanced) |
 | UMASK | | `022` | `002` lets the group write (advanced) |
@@ -101,7 +101,7 @@ https://raw.githubusercontent.com/HolyArrs/HolyArrs-Templates/main/templates/hol
 > [!IMPORTANT]
 > **Keep `/config` on a direct pool path**, such as `/mnt/cache/appdata/holyarrs`, not `/mnt/user/...`. Also keep the appdata share on that pool: **Primary storage: Cache, Secondary storage: None**. If the mover can move appdata to the array, `/config` ends up empty and HolyArrs starts without its key and database.
 
-- **Hardlinks:** put your downloads and your library folders in the one share you give to **Data**, so finished downloads are linked instead of copied. The separate Movies, Shows, Music and Downloads paths under Show more settings are separate mounts, so imports through them copy.
+- **Hardlinks:** map one share that holds both your downloads and your library folders, so finished downloads are linked instead of copied.
 - **You'll need** a downloader such as qBittorrent or SABnzbd, and Plex, Jellyfin or Emby to watch.
 - **Backups:** your Appdata Backup plugin picks up `/config` like any other app.
 

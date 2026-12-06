@@ -17,7 +17,7 @@ About 16 MB to download and about 95 MiB of RAM idle, with no OS inside.
 
 Beta: run it next to your current setup until it has proven itself on yours.
 
-Unraid tips: keep /config on a direct pool path such as /mnt/cache/appdata/holyarrs, not /mnt/user, and keep the appdata share on that pool (Primary storage: Cache, Secondary storage: None). If the mover can move appdata to the array, /config ends up empty and HolyArrs starts without its key and database. For hardlinks, fill the one Data path with a share that holds both your downloads and your library folders; the separate paths under Show more settings copy.</Overview>
+Unraid tips: keep /config on a direct pool path such as /mnt/cache/appdata/holyarrs, not /mnt/user, and keep the appdata share on that pool (Primary storage: Cache, Secondary storage: None). If the mover can move appdata to the array, /config ends up empty and HolyArrs starts without its key and database. For hardlinks, map one share that holds both your downloads and your library folders.</Overview>
   <Category>MediaApp:Video MediaApp:Music Downloaders:</Category>
   <WebUI>http://[IP]:[PORT:6262]/</WebUI>
   <TemplateURL>https://raw.githubusercontent.com/HolyArrs/HolyArrs-Templates/main/templates/holyarrs.xml</TemplateURL>
@@ -37,10 +37,10 @@ Unraid tips: keep /config on a direct pool path such as /mnt/cache/appdata/holya
   <Config Name="Web port" Target="6262" Default="6262" Mode="tcp" Description="Port for the web interface." Type="Port" Display="always" Required="true" Mask="false">6262</Config>
   <Config Name="Config" Target="/config" Default="/mnt/cache/appdata/holyarrs" Mode="rw" Description="Use a direct pool path, not /mnt/user, and keep the appdata share on that pool so the mover never moves it. HolyArrs gives this folder to PUID:PGID." Type="Path" Display="always" Required="true" Mask="false">/mnt/cache/appdata/holyarrs</Config>
   <Config Name="Data" Target="/data" Default="/mnt/user/data" Mode="rw" Description="One shared folder with downloads and media inside. See the Folders page." Type="Path" Display="always" Required="false" Mask="false">/mnt/user/data</Config>
-  <Config Name="Movies" Target="/movies" Default="" Mode="rw" Description="Optional. Separate Movie Library folder; a separate mount means imports copy." Type="Path" Display="advanced" Required="false" Mask="false" />
-  <Config Name="Shows" Target="/tv" Default="" Mode="rw" Description="Optional. Separate Shows Library folder; a separate mount means imports copy." Type="Path" Display="advanced" Required="false" Mask="false" />
-  <Config Name="Music" Target="/music" Default="" Mode="rw" Description="Optional. Separate Music Library folder; a separate mount means imports copy." Type="Path" Display="advanced" Required="false" Mask="false" />
-  <Config Name="Downloads" Target="/downloads" Default="" Mode="rw" Description="Optional. Separate download folder; a separate mount means imports copy." Type="Path" Display="advanced" Required="false" Mask="false" />
+  <Config Name="Movies" Target="/movies" Default="" Mode="rw" Description="Optional. Movie library folder." Type="Path" Display="advanced" Required="false" Mask="false" />
+  <Config Name="Shows" Target="/tv" Default="" Mode="rw" Description="Optional. Shows library folder." Type="Path" Display="advanced" Required="false" Mask="false" />
+  <Config Name="Music" Target="/music" Default="" Mode="rw" Description="Optional. Music library folder." Type="Path" Display="advanced" Required="false" Mask="false" />
+  <Config Name="Downloads" Target="/downloads" Default="" Mode="rw" Description="Optional. Your downloader's download folder." Type="Path" Display="advanced" Required="false" Mask="false" />
   <Config Name="Allowed host names" Target="HOLYARRS_ALLOWED_HOSTS" Default="" Mode="" Description="Optional. Names you open HolyArrs by besides its IP, comma-separated, for example tower.local." Type="Variable" Display="always" Required="false" Mask="false" />
   <Config Name="PUID" Target="PUID" Default="99" Mode="" Description="User id HolyArrs runs as." Type="Variable" Display="advanced" Required="false" Mask="false">99</Config>
   <Config Name="PGID" Target="PGID" Default="100" Mode="" Description="Group id HolyArrs runs as." Type="Variable" Display="advanced" Required="false" Mask="false">100</Config>
