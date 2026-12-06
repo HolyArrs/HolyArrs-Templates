@@ -43,7 +43,7 @@
 
 1. On your Unraid server, open the **Apps** tab.
 2. Search for **HolyArrs** and press **Install**.
-3. Check the **Config** path (see [Unraid tips](#tips)), point **Data** at the share that holds your downloads and library, and press **Apply**.
+3. Check the **Config** path (see [Unraid tips](#tips)), add your library and download folders if you want, and press **Apply**.
 4. Open `http://<your-server>:6262` and follow the setup wizard.
 
 <details>
