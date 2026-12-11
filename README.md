@@ -43,7 +43,7 @@
 
 1. On your Unraid server, open the **Apps** tab.
 2. Search for **HolyArrs** and press **Install**.
-3. Check the **Config** path (see [Unraid tips](#tips)), add your library and download folders if you want, and press **Apply**.
+3. Check the **Config** path (see [Unraid tips](#tips)), set **Data** to the share that holds your downloads and your library, and press **Apply**.
 4. Open `http://<your-server>:6262` and follow the setup wizard.
 
 <details>
@@ -85,10 +85,12 @@ https://raw.githubusercontent.com/HolyArrs/HolyArrs-Templates/main/templates/hol
 |---|---|---|---|
 | Web port | `6262` | `6262` | The web interface |
 | Config | `/config` | `/mnt/cache/appdata/holyarrs` | Database, keys and settings. Keep it on a pool path, see below |
+| Data | `/data` | `/mnt/user/data` | One shared folder with downloads and media inside, so imports hardlink or move instantly |
 | Movies | `/movies` | | Optional. Your movie library |
 | Shows | `/tv` | | Optional. Your shows library |
 | Music | `/music` | | Optional. Your music library |
 | Downloads | `/downloads` | | Optional. Your downloader's download folder |
+| Completed downloads | `HOLYARRS_SAVE_PATH` | | Optional. Your downloader's save folder as the downloader sees it; sent with every download |
 | Allowed host names | `HOLYARRS_ALLOWED_HOSTS` | | Optional. Names you open HolyArrs by besides its IP, for example `tower.local` |
 | PUID / PGID | | `99` / `100` | The user and group HolyArrs runs as (advanced) |
 | UMASK | | `022` | `002` lets the group write (advanced) |
@@ -100,7 +102,7 @@ https://raw.githubusercontent.com/HolyArrs/HolyArrs-Templates/main/templates/hol
 > [!IMPORTANT]
 > **Keep `/config` on a direct pool path**, such as `/mnt/cache/appdata/holyarrs`, not `/mnt/user/...`. Also keep the appdata share on that pool: **Primary storage: Cache, Secondary storage: None**. If the mover can move appdata to the array, `/config` ends up empty and HolyArrs starts without its key and database.
 
-- **Hardlinks:** map one share that holds both your downloads and your library folders, so finished downloads are linked instead of copied.
+- **Hardlinks:** put your downloads and your library folders in the one share you give to **Data**, so finished downloads are linked instead of copied. The separate Movies, Shows, Music and Downloads paths under Show more settings are separate mounts, so imports through them copy.
 - **You'll need** a downloader such as qBittorrent or SABnzbd, and Plex, Jellyfin or Emby to watch.
 - **Backups:** your Appdata Backup plugin picks up `/config` like any other app.
 
