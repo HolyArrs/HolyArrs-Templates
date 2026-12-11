@@ -43,7 +43,7 @@
 
 1. On your Unraid server, open the **Apps** tab.
 2. Search for **HolyArrs** and press **Install**.
-3. Check the **Config** path (see [Unraid tips](#tips)), add your library and download folders if you want, and press **Apply**.
+3. Check the **Config** path (see [Unraid tips](#tips)), set **Data** to the share that holds your downloads and your library, and press **Apply**.
 4. Open `http://<your-server>:6262` and follow the setup wizard.
 
 <details>
@@ -92,10 +92,6 @@ https://raw.githubusercontent.com/HolyArrs/HolyArrs-Templates/main/templates/hol
 | Downloads | `/downloads` | | Optional. Your downloader's download folder |
 | Completed downloads | `HOLYARRS_SAVE_PATH` | | Optional. Your downloader's save folder as the downloader sees it; sent with every download |
 | Allowed host names | `HOLYARRS_ALLOWED_HOSTS` | | Optional. Names you open HolyArrs by besides its IP, for example `tower.local` |
-| URL base | `HOLYARRS_URL_BASE` | | Optional (advanced). Serve HolyArrs under a path behind a reverse proxy |
-| Trusted proxies | `HOLYARRS_TRUSTED_PROXIES` | | Optional (advanced). Your reverse proxy's address or network, for real client addresses |
-| Update check | `HOLYARRS_UPDATE_CHECK` | | Optional (advanced). `off` turns the update check off |
-| Master key file | `HOLYARRS_MASTER_KEY_FILE` | | Optional (advanced). Read the vault's master key from its own file |
 | PUID / PGID | | `99` / `100` | The user and group HolyArrs runs as (advanced) |
 | UMASK | | `022` | `002` lets the group write (advanced) |
 | TZ | | `America/New_York` | Your time zone (advanced) |

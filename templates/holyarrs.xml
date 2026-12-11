@@ -17,7 +17,7 @@ About 16 MB to download and about 95 MiB of RAM idle, with no OS inside.
 
 Beta: run it next to your current setup until it has proven itself on yours.
 
-Unraid tips: keep /config on a direct pool path such as /mnt/cache/appdata/holyarrs, not /mnt/user, and keep the appdata share on that pool (Primary storage: Cache, Secondary storage: None). If the mover can move appdata to the array, /config ends up empty and HolyArrs starts without its key and database. For hardlinks, map one share that holds both your downloads and your library folders.</Overview>
+Unraid tips: keep /config on a direct pool path such as /mnt/cache/appdata/holyarrs, not /mnt/user, and keep the appdata share on that pool (Primary storage: Cache, Secondary storage: None). If the mover can move appdata to the array, /config ends up empty and HolyArrs starts without its key and database. Fill the one Data path with a share holding your downloads and your library folders, so imports hardlink; the separate paths under Show more settings copy.</Overview>
   <Category>MediaApp:Video MediaApp:Music Downloaders:</Category>
   <WebUI>http://[IP]:[PORT:6262]/</WebUI>
   <TemplateURL>https://raw.githubusercontent.com/HolyArrs/HolyArrs-Templates/main/templates/holyarrs.xml</TemplateURL>
@@ -37,16 +37,12 @@ Unraid tips: keep /config on a direct pool path such as /mnt/cache/appdata/holya
   <Config Name="Web port" Target="6262" Default="6262" Mode="tcp" Description="Port for the web interface." Type="Port" Display="always" Required="true" Mask="false">6262</Config>
   <Config Name="Config" Target="/config" Default="/mnt/cache/appdata/holyarrs" Mode="rw" Description="Use a direct pool path, not /mnt/user, and keep the appdata share on that pool so the mover never moves it. HolyArrs gives this folder to PUID:PGID." Type="Path" Display="always" Required="true" Mask="false">/mnt/cache/appdata/holyarrs</Config>
   <Config Name="Data" Target="/data" Default="/mnt/user/data" Mode="rw" Description="One shared folder with downloads and media inside. See the Folders page." Type="Path" Display="always" Required="false" Mask="false">/mnt/user/data</Config>
-  <Config Name="Movies" Target="/movies" Default="" Mode="rw" Description="Optional. Movie library folder." Type="Path" Display="advanced" Required="false" Mask="false" />
-  <Config Name="Shows" Target="/tv" Default="" Mode="rw" Description="Optional. Shows library folder." Type="Path" Display="advanced" Required="false" Mask="false" />
-  <Config Name="Music" Target="/music" Default="" Mode="rw" Description="Optional. Music library folder." Type="Path" Display="advanced" Required="false" Mask="false" />
-  <Config Name="Downloads" Target="/downloads" Default="" Mode="rw" Description="Optional. Your downloader's download folder." Type="Path" Display="advanced" Required="false" Mask="false" />
+  <Config Name="Movies" Target="/movies" Default="" Mode="rw" Description="Optional. Separate Movie Library folder; a separate mount means imports copy." Type="Path" Display="advanced" Required="false" Mask="false" />
+  <Config Name="Shows" Target="/tv" Default="" Mode="rw" Description="Optional. Separate Shows Library folder; a separate mount means imports copy." Type="Path" Display="advanced" Required="false" Mask="false" />
+  <Config Name="Music" Target="/music" Default="" Mode="rw" Description="Optional. Separate Music Library folder; a separate mount means imports copy." Type="Path" Display="advanced" Required="false" Mask="false" />
+  <Config Name="Downloads" Target="/downloads" Default="" Mode="rw" Description="Optional. Separate download folder; a separate mount means imports copy." Type="Path" Display="advanced" Required="false" Mask="false" />
   <Config Name="Completed downloads" Target="HOLYARRS_SAVE_PATH" Default="" Mode="" Description="The Downloader's save folder as the Downloader sees it; HolyArrs sends it with every download. Leave empty to keep the Downloader's own setting." Type="Variable" Display="always" Required="false" Mask="false" />
   <Config Name="Allowed host names" Target="HOLYARRS_ALLOWED_HOSTS" Default="" Mode="" Description="Optional. Names you open HolyArrs by besides its IP, comma-separated, for example tower.local." Type="Variable" Display="always" Required="false" Mask="false" />
-  <Config Name="URL base" Target="HOLYARRS_URL_BASE" Default="" Mode="" Description="Optional. Serve HolyArrs under a path behind a reverse proxy, for example /holyarrs." Type="Variable" Display="advanced" Required="false" Mask="false" />
-  <Config Name="Trusted proxies" Target="HOLYARRS_TRUSTED_PROXIES" Default="" Mode="" Description="Optional. Your reverse proxy's address or network, comma-separated, for example 172.18.0.0/16. Needed for real client addresses." Type="Variable" Display="advanced" Required="false" Mask="false" />
-  <Config Name="Update check" Target="HOLYARRS_UPDATE_CHECK" Default="" Mode="" Description="Optional. Set to off to start with Tell me about new versions off: no update request at all." Type="Variable" Display="advanced" Required="false" Mask="false" />
-  <Config Name="Master key file" Target="HOLYARRS_MASTER_KEY_FILE" Default="" Mode="" Description="Optional. Read the vault's master key from its own file instead of /config/holyarrs.key. The PUID user must be able to read it." Type="Variable" Display="advanced" Required="false" Mask="false" />
   <Config Name="PUID" Target="PUID" Default="99" Mode="" Description="User id HolyArrs runs as." Type="Variable" Display="advanced" Required="false" Mask="false">99</Config>
   <Config Name="PGID" Target="PGID" Default="100" Mode="" Description="Group id HolyArrs runs as." Type="Variable" Display="advanced" Required="false" Mask="false">100</Config>
   <Config Name="UMASK" Target="UMASK" Default="022" Mode="" Description="Permission bits new files leave out. 002 lets the group write." Type="Variable" Display="advanced" Required="false" Mask="false">022</Config>
