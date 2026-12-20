@@ -1,0 +1,24 @@
+name: A problem with a template
+description: Something wrong with how a template installs or sets up HolyArrs.
+type: Bug
+body:
+  - type: input
+    id: platform
+    attributes:
+      label: Platform
+      description: For example Unraid 7.1.
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you expected and what you got instead.
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: Container log
+      description: The last lines of the HolyArrs log, if there are any. Remove anything private first.
+      render: text
